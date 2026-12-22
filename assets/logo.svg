@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="#101815" stroke="#243830" stroke-width="6"/>
+  <!-- Price tag silhouette -->
+  <path d="M56 64 H144 L204 124 L132 196 L72 136 V80 C72 71 65 64 56 64 Z" fill="#18231F" stroke="#6FCF97" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="98" cy="96" r="10" fill="#101815" stroke="#6FCF97" stroke-width="4"/>
+  <!-- Rising ledger profit line -->
+  <polyline points="86,162 118,138 142,150 184,104" stroke="#6FCF97" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="164,104 184,104 184,124" stroke="#6FCF97" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

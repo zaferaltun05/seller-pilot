@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sellerpilot"
+version = "1.0.0"
+description = "Offline e-commerce seller profit ledger with SQLite storage, exact Decimal fee/commission/margin engine, stock tracking, and Etsy/Shopify CSV import-export."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+sellerpilot = "sellerpilot.server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
