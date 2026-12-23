@@ -37,6 +37,8 @@ The pictures show the invented example data that comes with the program.
 
 ## Start
 
+**Download:** the portable ZIP and its `SHA256SUMS.txt` are on the [releases page](https://github.com/zaferaltun05/seller-pilot/releases/latest).
+
 You need [Python 3.11 or newer](https://www.python.org/downloads/) and nothing else.
 
 - **Windows:** unpack the ZIP and open `start-sellerpilot.cmd`.

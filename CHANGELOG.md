@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 – not released yet
+## 1.0.0 – 2026-12-23
 
 - Import of CSV and Excel files with column assignment, preview, duplicate check and undo
 - Orders with several lines, refunds, returned pieces and cancellation

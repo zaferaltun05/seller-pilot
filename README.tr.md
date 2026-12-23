@@ -33,6 +33,8 @@ Görüntülerde programla gelen uydurma örnek veri var.
 
 ## Başlatma
 
+**İndirme:** Taşınabilir ZIP ve `SHA256SUMS.txt` dosyası [sürümler sayfasında](https://github.com/zaferaltun05/seller-pilot/releases/latest).
+
 Yalnızca [Python 3.11 veya daha yenisi](https://www.python.org/downloads/) gerekir.
 
 - **Windows:** ZIP dosyasını açın ve `start-sellerpilot.cmd` dosyasını çalıştırın.
