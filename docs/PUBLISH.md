@@ -1,12 +1,15 @@
-# SellerPilot — Publish & Portfolio Metadata
+# Publishing notes
 
-- **Repository Name:** `sellerpilot`
-- **Short Description (EN):** Zero-dependency offline e-commerce seller profit ledger (Python, SQLite WAL, exact Decimal arithmetic) with Etsy/Shopify CSV templates, stock tracking, and discount simulator.
-- **Short Description (TR):** Etsy/Shopify CSV şablonları, stok takibi, indirim simülatörü ve kesin Decimal kâr hesabına sahip bağımlılıksız çevrimdışı e-ticaret satıcı paneli.
-- **GitHub Topics:** `ecommerce`, `profit-calculator`, `etsy`, `shopify`, `sqlite`, `python`, `decimal`, `csv`, `local-first`, `open-source`
-- **Technologies:** Python 3.11+, SQLite (WAL), Decimal, HTML/CSS/JS, pytest, GitHub Actions
+Nothing has been published. There is no remote.
 
-## Highlights
-- Exact `Decimal` financial engine (zero float rounding bugs) with per-order transparent breakdowns, break-even pricing, target-margin suggestions, and discount simulation.
-- Auto-detecting Etsy, Shopify, and Turkish Windows-1254 CSV importer with duplicate order protection.
-- Zero runtime dependencies — portable zip passes unpacked empty-folder smoke test.
+- **Repository name:** `sellerpilot`
+- **Description (EN):** Local profit ledger for small online shops: orders from CSV or Excel, dated costs and fees, stock, break-even prices, PDF and Excel reports. No shop login.
+- **Description (TR):** Küçük çevrimiçi mağazalar için yerel kâr defteri: CSV ve Excel'den sipariş, tarihli maliyet ve komisyon, stok, başabaş fiyatı, PDF ve Excel raporu. Mağaza girişi yok.
+- **Topics:** `ecommerce`, `bookkeeping`, `profit-calculator`, `etsy`, `shopify`, `sqlite`, `python`, `csv`, `xlsx`, `local-first`
+
+## Before the first release
+
+1. Import one real export of Etsy and one of Shopify, and correct `NAMES` in `importer.py` if needed.
+2. Let the CI run on GitHub once.
+3. `python scripts/package.py`, `python scripts/smoke_package.py`, then upload the ZIP and `SHA256SUMS.txt` from `releases/`.
+4. Turn on private vulnerability reporting, which `SECURITY.md` refers to.

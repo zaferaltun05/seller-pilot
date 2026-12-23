@@ -1,47 +1,34 @@
-"""Build portable SellerPilot zip package + SHA256SUMS.txt under releases/."""
+"""Builds the portable ZIP and SHA256SUMS.txt in releases/."""
 from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.0"
-RELEASE_DIR = ROOT / "releases" / f"v{VERSION}"
-ZIP_PATH = RELEASE_DIR / f"SellerPilot-v{VERSION}-portable.zip"
+sys.path.insert(0, str(ROOT))
+from sellerpilot import __version__  # noqa: E402
 
-INCLUDE_DIRS = ["sellerpilot", "assets"]
-INCLUDE_FILES = [
-    "pyproject.toml",
-    "LICENSE",
-    "README.md",
-    "README.tr.md",
-    "THIRD_PARTY_NOTICES.md",
-]
+FOLDER = ROOT / "releases" / f"v{__version__}"
+NAME = f"SellerPilot-v{__version__}"
+FILES = ["start-sellerpilot.cmd", "start-sellerpilot.sh", "pyproject.toml", "LICENSE", "README.md", "README.tr.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md"]
 
 
 def main() -> None:
-    RELEASE_DIR.mkdir(parents=True, exist_ok=True)
-    if ZIP_PATH.exists():
-        ZIP_PATH.unlink()
-
-    with zipfile.ZipFile(ZIP_PATH, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for d in INCLUDE_DIRS:
-            base = ROOT / d
-            for file in base.rglob("*"):
-                if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc":
-                    zf.write(file, arcname=file.relative_to(ROOT).as_posix())
-        for f in INCLUDE_FILES:
-            p = ROOT / f
-            if p.exists():
-                zf.write(p, arcname=f)
-        zf.writestr("start-sellerpilot.cmd", "@echo off\r\npython -m sellerpilot.server\r\n")
-
-    data = ZIP_PATH.read_bytes()
-    sha = hashlib.sha256(data).hexdigest()
-    (RELEASE_DIR / "SHA256SUMS.txt").write_text(f"{sha}  {ZIP_PATH.name}\n", encoding="utf-8")
-    print(f"Created {ZIP_PATH} ({len(data) / 1024:.1f} KB)")
-    print(f"SHA-256: {sha}")
+    FOLDER.mkdir(parents=True, exist_ok=True)
+    target = FOLDER / f"{NAME}-portable.zip"
+    inside = [p for folder in ("sellerpilot", "docs") for p in sorted((ROOT / folder).rglob("*")) if p.is_file() and "__pycache__" not in p.parts]
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as book:
+        for path in [*(ROOT / name for name in FILES), *inside]:
+            # A fixed time gives the same ZIP for the same files.
+            entry = zipfile.ZipInfo(f"{NAME}/{path.relative_to(ROOT).as_posix()}", (2026, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = (0o755 if path.suffix == ".sh" else 0o644) << 16
+            book.writestr(entry, path.read_bytes())
+    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    (FOLDER / "SHA256SUMS.txt").write_text(f"{digest}  {target.name}\n", encoding="utf-8", newline="\n")
+    print(f"{target.relative_to(ROOT)}: {target.stat().st_size / 1024:.0f} KB, {digest}")
 
 
 if __name__ == "__main__":

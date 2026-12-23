@@ -1,34 +1,47 @@
+<p align="center"><img src="sellerpilot/web/logo.svg" alt="SellerPilot logosu" width="110" height="110" /></p>
+
 # SellerPilot
 
-<p align="center">
-  <img src="assets/logo.svg" alt="SellerPilot Logosu" width="120" height="120" />
-</p>
+Küçük çevrimiçi mağazalar için, kendi bilgisayarınızda çalışan kâr defteri. Siparişlerinizi CSV veya Excel dosyası olarak
+getirin ya da elle yazın, maliyetlerinizi girin; komisyon, kargo, reklam, iade ve vergiden sonra gerçekten ne kaldığını görün.
 
-**SellerPilot**, harici çalışma zamanı bağımlılığı olmadan Python (**SQLite WAL** + kesin **Decimal** para aritmetiği) ile geliştirilmiş %100 çevrimdışı bir e-ticaret satıcı kâr defteridir. Ürün ve stok takibi, komisyon/kargo/reklam/vergi sonrası gerçek net kâr hesabı, indirim simülatörü ve **Etsy / Shopify** uyumlu CSV içe/dışa aktarma sunar.
+[English](README.md) · [Kullanım kılavuzu (İngilizce)](docs/USER_GUIDE.md) · [Mimari](docs/ARCHITECTURE.md) · [Sınırlar](docs/KNOWN_LIMITATIONS.md)
 
-- **İngilizce belge:** [README.md](README.md)
-- **Kullanıcı Kılavuzu:** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
-- **Mimari:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- **Güvenlik Politikası:** [SECURITY.md](SECURITY.md)
+![Aylık gelir ve net kâr ile genel bakış](docs/screenshots/overview-dark-tr.png)
 
-## Dürüstlük Bildirimi (Canlı Mağaza API'si Yok)
+**SellerPilot; Etsy, Shopify veya başka bir mağazaya bağlanmaz.** Giriş ve API yoktur. Resmî komisyon, vergi veya kur bilgisi de
+içermez: her oran, tarihi ve kaynak notuyla sizin kaydınızdır.
 
-> SellerPilot tamamen **çevrimdışı ve dosya tabanlı** çalışır. Canlı Etsy veya Shopify API'lerine bağlanmaz, mağaza parolası/OAuth istemez; komisyon kuralları kullanıcı tarafından düzenlenebilir şablonlardır.
+## Neler yapar
 
-## Ekran Görüntüleri
+- CSV ve Excel **içe aktarma**: Etsy sipariş kalemleri, Shopify siparişleri veya sütunlarını eşleştirdiğiniz herhangi bir tablo.
+  Kaydetmeden önce sonucu görürsünüz. Zaten kayıtlı siparişler atlanır, bir aktarım tümüyle geri alınabilir.
+- Çok satırlı **elle sipariş**; indirim, iade, stoğa dönen parça ve iptal.
+- **Her sipariş için hesabıyla birlikte net kâr.** Maliyet, komisyon ve kurlar bir tarihten itibaren geçerlidir; yeni fiyat eski
+  siparişleri değiştirmez.
+- **Çoklu mağaza ve para birimi.** Farklı para birimleri, girdiğiniz bir kur olmadan toplanmaz. Kuru, maliyeti veya komisyonu
+  olmayan siparişler sessizce yanlış hesaplanmaz, açıkça gösterilir.
+- Başabaş fiyatı, istenen marj için fiyat, indirim, ücretsiz kargo ve desi için **hesaplayıcı**.
+- Satış, iade ve iptali izleyen **stok**; azalınca uyarı.
+- Dönem, ürün ve mağazaya göre **grafik ve raporlar**: PDF, sayıları gerçek sayı olan Excel ve CSV.
+- Günde bir **otomatik yedek**, tek tıkla geri yükleme.
+- Türkçe ve İngilizce, açık ve koyu tema.
 
-| Kâr Defteri (Açık · EN) | Kâr Defteri (Koyu · TR) |
-|---|---|
-| ![SellerPilot Açık EN](docs/screenshots/ledger-light-en.png) | ![SellerPilot Koyu TR](docs/screenshots/ledger-dark-tr.png) |
+![Mağaza ve oranlar](docs/screenshots/rates-light-tr.png)
 
-## Hızlı Başlangıç
+Görüntülerde programla gelen uydurma örnek veri var.
 
-Python 3.11+ ile ek paket kurmadan doğrudan çalışır:
-```bash
-python -m sellerpilot.server
-```
-Tarayıcınızda `http://127.0.0.1:47880` adresini açın.
+## Başlatma
+
+Yalnızca [Python 3.11 veya daha yenisi](https://www.python.org/downloads/) gerekir.
+
+- **Windows:** ZIP dosyasını açın ve `start-sellerpilot.cmd` dosyasını çalıştırın.
+- **Linux ve macOS:** `sh start-sellerpilot.sh`
+- **Kaynak koddan:** `python -m sellerpilot`
+
+Sayfa tarayıcınızda `http://127.0.0.1:47880/` adresinde açılır. Defter, programın yanındaki `data/sellerpilot.db` dosyasıdır.
+Ortam değişkenleri ve geliştirme komutları [İngilizce README](README.md) içindedir.
 
 ## Lisans
 
-MIT — bkz. [LICENSE](LICENSE) ve [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). SellerPilot'un Etsy veya Shopify ile bağlantısı yoktur; adlar sahiplerine aittir.

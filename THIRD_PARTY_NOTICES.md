@@ -1,4 +1,8 @@
-# Third-Party Notices
+# Third-party notices
 
-SellerPilot has **zero third-party runtime dependencies** (uses only the Python 3.11+ standard library: `sqlite3`, `decimal`, `csv`, `http.server`, `json`).
-Development testing uses `pytest` (MIT).
+SellerPilot contains no code, fonts or pictures of others. It runs on Python and its standard library, including SQLite, which
+the user installs. PDF reports name the font Helvetica but do not contain it.
+
+Used only for development, not part of the package: pytest (MIT) and playwright-core (Apache-2.0).
+
+Etsy and Shopify are trademarks of their owners. SellerPilot is not connected with them.

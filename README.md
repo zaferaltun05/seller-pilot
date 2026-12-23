@@ -1,51 +1,66 @@
+<p align="center"><img src="sellerpilot/web/logo.svg" alt="SellerPilot logo" width="110" height="110" /></p>
+
 # SellerPilot
 
-<p align="center">
-  <img src="assets/logo.svg" alt="SellerPilot Logo" width="120" height="120" />
-</p>
+A profit ledger for small online shops that runs on your own computer. Bring your orders as a CSV or Excel file or type
+them in, enter your costs, and see what is really left after fees, shipping, advertising, refunds and tax.
 
-**SellerPilot** is a 100% offline, zero-dependency e-commerce seller profit ledger powered by Python (**SQLite WAL** + exact **Decimal** money arithmetic) and a clean **Ledger** web UI. Track products and low-stock alerts, calculate real net profit after fees, shipping, ads, refunds, and tax, simulate discount campaigns, and import/export **Etsy** and **Shopify** CSV files—with **zero live shop login and zero fake API integration claims**.
+[Türkçe](README.tr.md) · [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Limits](docs/KNOWN_LIMITATIONS.md)
 
-- **Turkish documentation:** [README.tr.md](README.tr.md)
-- **User Guide:** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
-- **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- **Security Policy:** [SECURITY.md](SECURITY.md)
+![Overview with revenue and net profit per month](docs/screenshots/overview-light-en.png)
 
-## Features
+**SellerPilot does not connect to Etsy, Shopify or any other shop.** There is no login and no API. It also knows no official
+fee, tax or exchange rates: every rate is your own entry, with a date and a note about its source.
 
-- **Exact Decimal Profit Ledger:** Zero floating-point rounding errors (`decimal.Decimal` with `ROUND_HALF_UP`). Click any order to inspect the full calculation breakdown; losing orders are clearly flagged with red double-underlines.
-- **Product Catalog & Stock Movements:** SQLite-backed SKU catalog with unit cost, shipping cost, stock quantity, quick `+5` / `-1` stock adjustments, negative-stock refusal, and low-stock warnings.
-- **Etsy & Shopify CSV Import/Export:** Auto-detects Etsy, Shopify, and generic CSV headers (supporting UTF-8, UTF-8-BOM, and Turkish `Windows-1254`), prevents duplicate `order_id` imports, and exports ready-to-use Etsy/Shopify CSV templates and profit ledger CSVs.
-- **Discount, Break-Even & Desi Simulator:** Test percentage discounts and free-shipping campaigns against editable shop fee rules, compute exact break-even price and 25% margin target price, and calculate volumetric weight (desi).
-- **Zero-Dependency Local Security (`127.0.0.1`):** Pure Python 3.11+ standard library; enforces `Host`, `Origin`, and `Content-Type: application/json` (`403`/`415`/`400`/`413`).
-- **Bilingual & Dual Theme:** Complete **English** and **Turkish** UI (100% key parity test) and **Light** / **Dark** ledger themes.
+## What it does
 
-## Honesty Disclosure (No Live Shop API)
+- **Import** of CSV and Excel files: Etsy order items, Shopify orders, or any table after assigning its columns. You see the
+  result before anything is saved. Orders that are already there are skipped, and a whole import can be undone.
+- **Orders by hand** with several lines, discount, refund, returned pieces and cancellation.
+- **Net profit for every order, with the calculation.** Costs, fees and exchange rates are valid from a date, so a new price
+  does not change old orders.
+- **Several shops and currencies.** Money in different currencies is never added without a rate you entered. Orders without
+  a rate, a cost or a fee are named instead of silently counted wrong.
+- **Calculator** for break-even price, price for a wanted margin, discounts, free shipping and volumetric weight (desi).
+- **Stock** that follows sales, returns and cancellations, with a warning when it runs low.
+- **Charts and reports** by period, product and shop: PDF, Excel with real numbers, and CSV.
+- **Backup** once a day, restore with one click.
+- English and Turkish, light and dark.
 
-> SellerPilot is strictly an **offline, file-based** ledger. It does **not** connect to live Etsy or Shopify APIs, does not request OAuth tokens or shop passwords, and ships user-editable fee templates rather than claiming official real-time marketplace rates.
-
-## Screenshots
-
-| Profit Ledger (Light · EN) | Profit Ledger (Dark · TR) |
+| One order explained | Calculator |
 |---|---|
-| ![SellerPilot Light EN](docs/screenshots/ledger-light-en.png) | ![SellerPilot Dark TR](docs/screenshots/ledger-dark-tr.png) |
+| ![Order with every step of the calculation](docs/screenshots/order-light-en.png) | ![Break-even price and discount](docs/screenshots/calculator-dark-en.png) |
+| **Import with preview** | **Turkish, dark** |
+| ![Import preview](docs/screenshots/import-light-en.png) | ![Overview in Turkish](docs/screenshots/overview-dark-tr.png) |
 
-## Quick Start
+The pictures show the invented example data that comes with the program.
 
-Requires Python 3.11+ (zero `pip install` needed at runtime!).
+## Start
+
+You need [Python 3.11 or newer](https://www.python.org/downloads/) and nothing else.
+
+- **Windows:** unpack the ZIP and open `start-sellerpilot.cmd`.
+- **Linux and macOS:** `sh start-sellerpilot.sh`
+- **From the source code:** `python -m sellerpilot`
+
+The page opens in your browser at `http://127.0.0.1:47880/`. The ledger is the file `data/sellerpilot.db` next to the program.
+
+| Variable | Meaning |
+|---|---|
+| `SELLERPILOT_DB` | another place for the ledger file |
+| `SELLERPILOT_PORT` | another port; if it is taken, the next free one is used |
+| `SELLERPILOT_NO_BROWSER=1` | do not open the browser |
+
+## Development
 
 ```bash
-python -m sellerpilot.server
-```
-Open `http://127.0.0.1:47880` in your browser.
-
-### Run Tests, Package & Smoke Check
-```bash
-python -m pytest -v
-python scripts/package.py
-python scripts/smoke_package.py
+pip install pytest
+python -m pytest
+python scripts/package.py          # ZIP and checksum in releases/
+python scripts/smoke_package.py    # starts the ZIP from an empty folder
+npm install --no-save playwright-core && node scripts/ui-check.mjs   # uses the interface in Google Chrome
 ```
 
 ## License
 
-MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). SellerPilot is not connected with Etsy or Shopify; the names belong to their owners.

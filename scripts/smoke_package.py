@@ -1,56 +1,49 @@
-"""Unpack SellerPilot portable zip into an empty temp folder, launch it, and verify /api/dashboard."""
+"""Unpacks the ZIP into an empty folder, starts it there, and uses it over HTTP."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
-import time
 import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-ZIP_PATH = ROOT / "releases" / "v1.0.0" / "SellerPilot-v1.0.0-portable.zip"
 
 
 def main() -> None:
-    assert ZIP_PATH.exists(), f"Missing package: {ZIP_PATH}"
-    with tempfile.TemporaryDirectory(prefix="sellerpilot-smoke-") as tmp:
-        tmp_path = Path(tmp)
-        with zipfile.ZipFile(ZIP_PATH, "r") as zf:
-            zf.extractall(tmp_path)
-
-        env = os.environ.copy()
-        env["SELLERPILOT_PORT"] = "47889"
-        env["SELLERPILOT_HOST"] = "127.0.0.1"
-        env["SELLERPILOT_QUIET"] = "1"
-        env["SELLERPILOT_DB"] = str(tmp_path / "data" / "sellerpilot.db")
-
-        proc = subprocess.Popen(
-            [sys.executable, "-m", "sellerpilot.server"],
-            cwd=str(tmp_path),
-            env=env,
-        )
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    [target] = (ROOT / "releases").glob("v*/SellerPilot-*-portable.zip")
+    digest, name = (target.parent / "SHA256SUMS.txt").read_text(encoding="utf-8").split()
+    assert name == target.name and digest == hashlib.sha256(target.read_bytes()).hexdigest(), "wrong checksum"
+    with tempfile.TemporaryDirectory(prefix="sellerpilot smoke ") as folder:
+        with zipfile.ZipFile(target) as book:
+            book.extractall(folder)
+        [program] = Path(folder).iterdir()
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("SELLERPILOT", "PYTHON"))} | {"SELLERPILOT_NO_BROWSER": "1", "SELLERPILOT_PORT": "0"}
+        process = subprocess.Popen([sys.executable, "-m", "sellerpilot"], cwd=program, env=env, stdout=subprocess.PIPE, text=True, encoding="utf-8")
         try:
-            ok = False
-            for _ in range(30):
-                time.sleep(0.2)
-                try:
-                    with opener.open("http://127.0.0.1:47889/api/dashboard", timeout=2) as r:
-                        data = json.loads(r.read().decode("utf-8"))
-                        assert data["kpis"]["order_count"] == 4
-                        ok = True
-                        break
-                except Exception:
-                    pass
-            assert ok, "Unpacked SellerPilot package failed to respond on /api/dashboard"
-            print("SMOKE PASS: SellerPilot portable zip starts from empty folder and serves SQLite ledger.")
+            address = re.search(r"http:\S+", process.stdout.readline())[0]
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+            def ask(path: str, data: dict | None = None) -> bytes:
+                body = None if data is None else json.dumps(data).encode()
+                with opener.open(urllib.request.Request(address + path, body, {"Content-Type": "application/json"}), timeout=10) as answer:
+                    return answer.read()
+
+            for path in ("", "app.js", "ui.js", "chart.js", "styles.css", "logo.svg", "icon.svg", "locales/en.json", "locales/tr.json"):
+                assert ask(path), path
+            ask("api/sample", {})
+            assert json.loads(ask("api/overview"))["total"]["orders"] == 63
+            assert ask("api/report?kind=pdf").startswith(b"%PDF") and ask("api/report?kind=xlsx").startswith(b"PK")
+            assert (program / "data" / "sellerpilot.db").is_file(), "the ledger is not next to the program"
         finally:
-            proc.terminate()
-            proc.wait(timeout=5)
+            process.terminate()
+            process.wait(timeout=10)
+    print("The package starts from an empty folder, calculates and writes reports.")
 
 
 if __name__ == "__main__":
