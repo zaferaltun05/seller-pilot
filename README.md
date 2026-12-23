@@ -61,6 +61,10 @@ python scripts/smoke_package.py    # starts the ZIP from an empty folder
 npm install --no-save playwright-core && node scripts/ui-check.mjs   # uses the interface in Google Chrome
 ```
 
+## How it was made
+
+SellerPilot was developed with AI coding agents (Claude Code and Antigravity) under human direction. The review notes are in [docs/REVIEW.md](docs/REVIEW.md).
+
 ## License
 
 [MIT](LICENSE). SellerPilot is not connected with Etsy or Shopify; the names belong to their owners.

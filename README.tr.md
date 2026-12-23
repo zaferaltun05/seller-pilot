@@ -42,6 +42,10 @@ Yalnızca [Python 3.11 veya daha yenisi](https://www.python.org/downloads/) gere
 Sayfa tarayıcınızda `http://127.0.0.1:47880/` adresinde açılır. Defter, programın yanındaki `data/sellerpilot.db` dosyasıdır.
 Ortam değişkenleri ve geliştirme komutları [İngilizce README](README.md) içindedir.
 
+## Nasıl geliştirildi?
+
+SellerPilot, insan yönlendirmesiyle yapay zekâ kodlama ajanları (Claude Code ve Antigravity) kullanılarak geliştirildi. İnceleme notları: [docs/REVIEW.md](docs/REVIEW.md).
+
 ## Lisans
 
 [MIT](LICENSE). SellerPilot'un Etsy veya Shopify ile bağlantısı yoktur; adlar sahiplerine aittir.
