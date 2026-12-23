@@ -583,4 +583,3 @@ def to_rule(r: Any) -> Rule:
 
 def rule_texts(rule: Rule) -> dict[str, str]:
     return {k: str(getattr(rule, k)) for k in ("percent", "fixed", "minimum", "tax_percent", "customs_percent")}
-
