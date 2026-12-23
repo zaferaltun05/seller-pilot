@@ -17,7 +17,7 @@
 ## Not tested
 
 - exports of a real shop
-- Linux and macOS, Python 3.11 to 3.13 (the CI file covers Linux and 3.11, but it has never run)
+- macOS, Python 3.13. On Linux only the automatic tests ran (GitHub Actions, Ubuntu, Python 3.11, 3.12 and 3.14)
 - the interface in Firefox and Safari
 - opening the reports in Microsoft Excel and Adobe Reader (checked with openpyxl, PyMuPDF and pypdf)
 - screen readers
