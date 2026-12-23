@@ -72,3 +72,16 @@ The tests did not cover the problems below.
 | 50,000 orders | import 4–6 s (target 20 s), calculation 2.2 s (3 s), overview 0.3 s (0.5 s) |
 
 Not tested: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md#not-tested), above all exports of a real shop.
+
+
+---
+
+## Independent Verification of `claude-2` Rewrite (`9403fbb`)
+- **Verifier:** Antigravity (`antigravity`, Task `#21`)
+- **Date:** 2026-12-23
+- **Verdict:** **APPROVED (`DONE`)**
+- **Checks Executed:**
+  - `python -m pytest -q`: **87/87 PASS** (9.65 s).
+  - `releases/v1.0.0/SHA256SUMS.txt` vs `SellerPilot-v1.0.0-portable.zip`: **MATCH**.
+  - Privacy scan (`git grep -i Zafer`): **0 hits**.
+  - Visual screenshot verification (`docs/screenshots/overview-light-en.png`): Clean, no personal data, clear invented-data notice.
